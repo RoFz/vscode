@@ -34,6 +34,7 @@ export const accessibleViewHasAssignedKeybindings = new RawContextKey<boolean>('
 export const enum AccessibilityWorkbenchSettingId {
 	DimUnfocusedEnabled = 'accessibility.dimUnfocused.enabled',
 	DimUnfocusedOpacity = 'accessibility.dimUnfocused.opacity',
+	FocusFollowsMouse = 'accessibility.focusFollowsMouse',
 	HideAccessibleView = 'accessibility.hideAccessibleView',
 	AccessibleViewCloseOnKeyPress = 'accessibility.accessibleView.closeOnKeyPress',
 	VerboseChatProgressUpdates = 'accessibility.verboseChatProgressUpdates',
@@ -856,6 +857,13 @@ export function registerAccessibilityConfiguration() {
 				minimum: ViewDimUnfocusedOpacityProperties.Minimum,
 				maximum: ViewDimUnfocusedOpacityProperties.Maximum,
 				default: ViewDimUnfocusedOpacityProperties.Default,
+				tags: ['accessibility'],
+				scope: ConfigurationScope.APPLICATION,
+			},
+			[AccessibilityWorkbenchSettingId.FocusFollowsMouse]: {
+				description: localize('focusFollowsMouse', 'Controls whether keyboard focus follows the mouse when hovering over workbench parts such as editors, terminals, and panels. Focusing requires the part to be visible and the cursor to remain over it for a brief moment.'),
+				type: 'boolean',
+				default: false,
 				tags: ['accessibility'],
 				scope: ConfigurationScope.APPLICATION,
 			},
