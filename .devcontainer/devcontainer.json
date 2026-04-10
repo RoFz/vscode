@@ -17,6 +17,11 @@
 			"source": "vscode-dev",
 			"target": "/vscode-dev",
 			"type": "volume"
+		},
+		{
+			"source": "${localEnv:HOME}/.claude",
+			"target": "/home/node/.claude",
+			"type": "bind"
 		}
 	],
 	"postCreateCommand": "./.devcontainer/post-create.sh",
@@ -32,11 +37,15 @@
 				"GitHub.vscode-pull-request-github",
 				"ms-vscode.vscode-github-issue-notebooks",
 				"ms-vscode.vscode-selfhost-test-provider",
-				"mutantdino.resourcemonitor"
+				"mutantdino.resourcemonitor",
+				"anthropic.claude-code"
 			]
 		}
 	},
-	"forwardPorts": [6080, 5901],
+	"forwardPorts": [
+		6080,
+		5901
+	],
 	"portsAttributes": {
 		"6080": {
 			"label": "VNC web client (noVNC)",
